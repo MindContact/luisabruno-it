@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $d := site.Data.landing }}
+{{ $d := hugo.Data.landing }}
 {{ $bg := "" }}{{ with .Params.immagine }}{{ $bg = ((resources.Get .).Resize "1600x webp").RelPermalink }}{{ end }}
 <article class="post">
   <header class="post-head" {{ with $bg }}style="background-image:url('{{ . }}')"{{ end }}>

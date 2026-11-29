@@ -1,4 +1,4 @@
-{{- $d := site.Data.landing -}}
+{{- $d := hugo.Data.landing -}}
 {{- $c := $d.contatti -}}
 # Dott.ssa Luisa Bruno – Medico Psicoterapeuta a {{ $c.sede.comune }} ({{ $c.sede.provincia }})
 

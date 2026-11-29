@@ -3,7 +3,7 @@
   @id values, so every page points at the same two entities. Every value comes from
   data/landing.yaml or the page's front matter: change the data there, not here.
 */ -}}
-{{- $d := site.Data.landing -}}
+{{- $d := hugo.Data.landing -}}
 {{- $c := $d.contatti -}}
 {{- $home := "/" | absURL -}}
 {{- $studioID := printf "%s#studio" $home -}}

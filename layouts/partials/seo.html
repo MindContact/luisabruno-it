@@ -1,5 +1,5 @@
 {{- /* Title, description, canonical, Open Graph, Twitter card and JSON-LD for every page. */ -}}
-{{- $d := site.Data.landing -}}
+{{- $d := hugo.Data.landing -}}
 {{- $title := cond .IsHome .Title (printf "%s · Luisa Bruno, Psicoterapeuta" .Title) -}}
 {{- if eq .Kind "404" }}{{ $title = "Pagina non trovata · Luisa Bruno, Psicoterapeuta" }}{{ end -}}
 {{- $desc := .Description | default site.Params.descrizione -}}
