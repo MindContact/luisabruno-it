@@ -100,6 +100,10 @@
         <div>
           <h3>{{ .titolo }}</h3>
           <p>{{ .testo }}</p>
+          {{- $t := .titolo }}
+          {{- range where site.RegularPages "Section" "percorsi" }}{{ if in .Params.specializzazioni $t }}
+          <a class="more" href="{{ .RelPermalink }}">{{ .Title }} »</a>
+          {{- end }}{{ end }}
         </div>
       </article>
       {{ end }}

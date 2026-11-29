@@ -8,6 +8,7 @@ di WordPress. Una landing page e un blog, in italiano.
 ```
 data/landing.yaml      tutti i testi della landing: si modificano qui
 content/posts/         gli articoli del blog, uno per file Markdown
+content/percorsi/      le pagine per area (terapia di coppia, familiare, ...)
 content/*.md           privacy e cookie policy
 layouts/               il tema, scritto qui (la home è layouts/index.html)
 assets/css/site.css    l'unico foglio di stile
@@ -40,14 +41,31 @@ resta nel browser per sei mesi e si cambia da "Preferenze cookie" nel piè di pa
 In anteprima (`hugo server`) il banner si vede ma gli script non vengono caricati: partono solo
 nella build di produzione (`hugo`).
 
+## Percorsi (pagine per area)
+
+`content/percorsi/`: una pagina per ogni area di lavoro, con la città nell'indirizzo
+(`/terapia-di-coppia-montalto-dora/`). Nel front matter, oltre a `title`, `description`,
+`immagine`:
+
+* `specializzazioni`: i titoli delle schede "Specializzata in" della home (`data/landing.yaml`) che
+  rimandano a questa pagina;
+* `articoli`: gli slug degli articoli del blog collegati (compaiono in "Approfondisci", e
+  l'articolo rimanda al percorso);
+* `weight`: l'ordine negli elenchi.
+
+Il riquadro "Informazioni pratiche" prende indirizzo, orari, durata (`percorsi.durata`) e
+prenotazione da `data/landing.yaml`. Le pagine con `draft: true` si vedono solo in anteprima
+(`hugo server -D`): la build pubblicata le esclude, insieme ai collegamenti verso di loro.
+
 ## SEO e motori di risposta
 
 * `layouts/partials/seo.html`: titolo, descrizione, canonical, Open Graph e Twitter card di ogni
   pagina. Titolo e descrizione vengono dal front matter (`title`, `description`); la home li prende
   da `content/_index.md`. L'immagine di condivisione è la foto della pagina ritagliata a 1200×630.
 * `layouts/partials/schema.html`: dati strutturati schema.org (JSON-LD). La home descrive lo studio
-  (`Physician`), la dottoressa (`Person`, con formazione e titoli) e le FAQ (`FAQPage`); ogni
-  articolo è un `BlogPosting` firmato, con briciole di pane. Indirizzo e orari vengono da
+  (`Physician`), la dottoressa (`Person`, con formazione, titoli e iscrizione all'Ordine) e le FAQ
+  (`FAQPage`); ogni articolo è un `BlogPosting` firmato e ogni percorso una `MedicalWebPage`, con
+  briciole di pane. Indirizzo e orari vengono da
   `data/landing.yaml` (`contatti.sede`, `contatti.orari_schema`): si cambiano lì insieme a
   `contatti.indirizzo` e `contatti.orari`.
 * `/llms.txt` (`layouts/index.llms.txt`): la mappa del sito in testo semplice per gli assistenti AI

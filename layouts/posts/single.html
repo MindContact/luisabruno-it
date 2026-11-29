@@ -10,16 +10,13 @@
     </div>
   </header>
   <div class="wrap prose">{{ .Content }}</div>
-  <aside class="wrap autore" aria-label="L'autrice">
-    {{ partial "img.html" (dict "src" $d.chi_sono.immagine "alt" "La dott.ssa Luisa Bruno" "widths" (slice 160) "sizes" "80px") }}
-    <div>
-      <p class="autore-nome"><a href="{{ "/#chi-sono" | relURL }}">Dott.ssa Luisa Bruno</a>, Medico Psicoterapeuta a {{ $d.contatti.sede.comune }} ({{ $d.contatti.sede.provincia }})</p>
-      <p>Laureata in Medicina e Chirurgia all’Università degli Studi di Torino, specializzata in Psicoterapia Sistemico-Relazionale all’Istituto Emmeci. Iscritta all’{{ $d.contatti.ordine_breve }} con il numero {{ $d.contatti.ordine }}.</p>
-      <p class="autore-nota">Questo articolo ha scopo informativo e non sostituisce un colloquio con un professionista.</p>
-    </div>
-  </aside>
+  {{ partial "autore.html" . }}
   <div class="wrap post-cta">
     <p>Ti riconosci in quello che hai letto? Parliamone.</p>
+    {{- $slug := .File.ContentBaseName }}
+    {{- with where (where site.RegularPages "Section" "percorsi") "Params.articoli" "intersect" (slice $slug) }}
+    <p class="post-percorsi">Il percorso: {{ range $i, $p := .ByWeight }}{{ if $i }} · {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ end }}</p>
+    {{- end }}
     <a class="btn" href="{{ $d.prenota.href }}" data-prenota target="_blank" rel="noopener">{{ $d.prenota.label }}</a>
   </div>
   {{ $altri := first 3 (where (where site.RegularPages "Section" "posts") "Permalink" "ne" .Permalink).ByDate.Reverse }}

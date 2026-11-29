@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{ $d := hugo.Data.landing }}
+{{ $bg := "" }}{{ with .Params.immagine }}{{ $bg = ((resources.Get .).Resize "1600x webp").RelPermalink }}{{ end }}
+<article class="post percorso">
+  <header class="post-head" {{ with $bg }}style="background-image:url('{{ . }}')"{{ end }}>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Percorso"><a href="{{ "/" | relURL }}">Home</a> › <a href="{{ "/percorsi/" | relURL }}">Percorsi</a></nav>
+      <h1>{{ .Title }}</h1>
+      <p class="post-meta">Dott.ssa Luisa Bruno, Medico Psicoterapeuta · {{ $d.contatti.indirizzo }}</p>
+    </div>
+  </header>
+  <div class="wrap prose">{{ .Content }}</div>
+
+  <section class="wrap info-pratiche" aria-labelledby="info-pratiche">
+    <h2 id="info-pratiche">Informazioni pratiche</h2>
+    <dl>
+      <div><dt>Dove</dt><dd><a href="{{ $d.contatti.mappa }}" target="_blank" rel="noopener">{{ $d.contatti.indirizzo }}</a>, su appuntamento</dd></div>
+      <div><dt>Orari</dt><dd>{{ $d.contatti.orari }}</dd></div>
+      <div><dt>Durata</dt><dd>{{ $d.percorsi.durata }}</dd></div>
+      <div><dt>Come prenotare</dt><dd>Su <a href="{{ $d.prenota.href }}" data-prenota target="_blank" rel="noopener">MioDottore</a> o al telefono <a href="{{ $d.telefono.href | safeURL }}">{{ $d.telefono.label }}</a></dd></div>
+    </dl>
+    <p>Come si svolge un percorso, passo per passo: <a href="{{ "/#come-lavoro" | relURL }}">le tre fasi della psicoterapia</a>.</p>
+  </section>
+
+  {{ partial "autore.html" . }}
+
+  <div class="wrap post-cta">
+    <p>Vuoi parlarne? Il primo passo è un appuntamento.</p>
+    <a class="btn" href="{{ $d.prenota.href }}" data-prenota target="_blank" rel="noopener">{{ $d.prenota.label }}</a>
+  </div>
+
+  {{ $articoli := slice }}
+  {{ range .Params.articoli }}{{ with site.GetPage (printf "/posts/%s" .) }}{{ $articoli = $articoli | append . }}{{ end }}{{ end }}
+  {{ with $articoli }}
+  <section class="wrap leggi-anche" aria-labelledby="approfondisci">
+    <h2 id="approfondisci">Approfondisci</h2>
+    <div class="cards">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>
+  </section>
+  {{ end }}
+
+  {{ with where (where site.RegularPages "Section" "percorsi") "Permalink" "ne" .Permalink }}
+  <nav class="wrap altri-percorsi" aria-labelledby="altri-percorsi">
+    <h2 id="altri-percorsi">Altri percorsi</h2>
+    <ul>{{ range .ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

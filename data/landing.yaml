@@ -13,6 +13,8 @@ hero:
 percorsi:
   titolo: Svolgo percorsi di terapia individuale, di coppia o con gruppi familiari.
   testo: Ricevo nel mio studio, su appuntamento.
+  # Shown in the practical box of every area page (layouts/percorsi/single.html).
+  durata: Ogni incontro dura un’ora; la frequenza, settimanale o quindicinale, si concorda insieme.
 chi_sono:
   titolo: Dott.ssa Luisa Bruno, Medico Psicoterapeuta
   testo: '<p>Mi sono laureata in Medicina e Chirurgia presso l’Università degli Studi di Torino; poi mi

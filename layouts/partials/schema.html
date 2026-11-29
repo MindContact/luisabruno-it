@@ -110,6 +110,9 @@
   {{- if eq .Section "posts" -}}
     {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "Blog" "item" ("/posts/" | absURL)) -}}
     {{- if .IsPage }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) }}{{ end -}}
+  {{- else if and .IsPage (eq .Section "percorsi") -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "Percorsi" "item" ("/percorsi/" | absURL)) -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
   {{- else -}}
     {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
   {{- end -}}
@@ -131,6 +134,23 @@
       "wordCount" .WordCount
       "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
       "isPartOf" (dict "@type" "Blog" "@id" (printf "%s#blog" ("/posts/" | absURL)) "name" "Blog della dott.ssa Luisa Bruno")) -}}
+  {{- else if and .IsPage (eq .Section "percorsi") -}}
+    {{- /* Area page: a medical page about one treatment, offered by the practice, written by Luisa. */ -}}
+    {{- $graph = $graph | append (dict
+      "@type" "MedicalWebPage"
+      "@id" .Permalink
+      "url" .Permalink
+      "name" .Title
+      "description" .Description
+      "inLanguage" "it-IT"
+      "isPartOf" (dict "@id" $siteID)
+      "author" $author
+      "lastReviewed" (.Lastmod.Format "2006-01-02")
+      "about" (dict
+        "@type" "PsychologicalTreatment"
+        "name" .Title
+        "description" .Description
+        "provider" (dict "@type" "Physician" "@id" $studioID "name" "Dott.ssa Luisa Bruno – Medico Psicoterapeuta" "telephone" $telefono "address" $address))) -}}
   {{- else if eq .Section "posts" -}}
     {{- $posts := slice -}}
     {{- range $i, $p := .Pages.ByDate.Reverse -}}

@@ -149,6 +149,17 @@ body.menu-open, html:has(body.menu-open) { overflow: hidden; }
 .autore-nota { color: var(--grigio); font: 400 .85rem var(--font-2); }
 .leggi-anche { padding-block: 1rem 0; }
 .leggi-anche h2 { font-size: 1.5rem; }
+/* Area pages: practical box and links to the other areas. */
+.info-pratiche { max-width: 44rem; background: var(--velo); border-radius: var(--r); padding: 1.5rem; margin-bottom: 2rem; }
+.info-pratiche h2 { font-size: 1.3rem; margin-top: 0; }
+.info-pratiche dl { margin: 0 0 1rem; display: grid; gap: .75rem; }
+.info-pratiche dt { font: 600 .8rem var(--font-2); text-transform: uppercase; letter-spacing: .06em; color: var(--blu); }
+.info-pratiche dd { margin: 0; }
+.altri-percorsi { padding-block: 1rem 2rem; }
+.altri-percorsi h2 { font-size: 1.5rem; }
+.altri-percorsi ul { padding-left: 1.2rem; }
+.altri-percorsi li { margin-bottom: .4rem; }
+.post-percorsi { font-size: .95rem; }
 .prose { max-width: 44rem; padding-top: 2.5rem; padding-bottom: 2rem; font-size: 1.1rem; line-height: 1.7; }
 .prose h2 { font-size: 1.6rem; margin-top: 2rem; }
 .prose h3 { font-size: 1.25rem; margin-top: 1.5rem; }

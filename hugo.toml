@@ -35,6 +35,7 @@ disableKinds = ["taxonomy", "term"]
 
 [permalinks]
   posts = "/:slug/"
+  percorsi = "/:slug/"
 
 # Photos stay in static/img (the paths in front matter and data/landing.yaml keep working) and are
 # also mounted as assets, so templates can resize them to WebP (partials/img.html).
