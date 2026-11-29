@@ -2,11 +2,11 @@
 title: "I tre pilastri della vita di coppia"
 date: 2025-03-15T18:50:29+01:00
 lastmod: 2025-03-20T18:53:03+01:00
-description: "Secondo le psicoterapeute Lieta Harrison e Maria Grazia Cancrini, una coppia, di qualunque genere e a prescindere dallo stato giuridico, condivide tre"
+description: "I tre sottosistemi della coppia, emotivo, sessuale e sociale, secondo Lieta Harrison e Maria Grazia Cancrini, e come li affronta la terapia di coppia."
 immagine: img/crisi-di-coppia.jpg
 ---
 
-Secondo le psicoterapeute Lieta Harrison e Maria Grazia Cancrini, una coppia, di qualunque genere e a prescindere dallo stato giuridico, condivide tre sottosistemi: quello*emotivo*, quello*sessuale* e quello*sociale,*che si influenzano continuamente l’uno con l’altro.
+Secondo le psicoterapeute Lieta Harrison e Maria Grazia Cancrini, una coppia, di qualunque genere e a prescindere dallo stato giuridico, condivide tre sottosistemi: quello *emotivo*, quello *sessuale* e quello *sociale*, che si influenzano continuamente l’uno con l’altro.
 
 La *crisi* della coppia può caratterizzarsi per una rigidità in una o più di queste tre aree, con prevedibili ricadute sul funzionamento globale della coppia stessa e sul benessere dei partner.
 

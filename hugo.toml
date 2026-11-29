@@ -22,9 +22,35 @@ disableKinds = ["taxonomy", "term"]
 [markup.goldmark.renderer]
   unsafe = false
 
+# llms.txt: a plain-text map of the site for AI assistants and answer engines (llmstxt.org).
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "llms"]
   section = ["HTML", "RSS"]
 
 [permalinks]
   posts = "/:slug/"
+
+# Photos stay in static/img (the paths in front matter and data/landing.yaml keep working) and are
+# also mounted as assets, so templates can resize them to WebP (partials/img.html).
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "static/img"
+  target = "assets/img"
+[[module.mounts]]
+  source = "static"
+  target = "static"
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 78
+  [imaging.jpeg]
+    quality = 80

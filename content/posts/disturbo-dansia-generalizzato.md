@@ -2,7 +2,7 @@
 title: "Disturbo d’ansia generalizzato"
 date: 2025-03-15T18:51:31+01:00
 lastmod: 2025-03-20T18:52:49+01:00
-description: "Il DSM-5 definisce tale condizione come uno stato ansioso costante e durevole, indotto da preoccupazioni che sono eccessive e sproporzionate rispetto alla"
+description: "Cos’è il disturbo d’ansia generalizzato secondo il DSM-5: preoccupazioni costanti e sproporzionate, sintomi fisici, effetti sul sonno e sulle relazioni."
 immagine: img/difficolta-a-dormire.webp
 ---
 

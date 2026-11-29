@@ -1,0 +1,152 @@
+{{- /*
+  schema.org JSON-LD. One graph per page; the practice (Physician) and Luisa (Person) have stable
+  @id values, so every page points at the same two entities. Every value comes from
+  data/landing.yaml or the page's front matter: change the data there, not here.
+*/ -}}
+{{- $d := site.Data.landing -}}
+{{- $c := $d.contatti -}}
+{{- $home := "/" | absURL -}}
+{{- $studioID := printf "%s#studio" $home -}}
+{{- $luisaID := printf "%s#luisa" $home -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $telefono := replaceRE `^tel:` "" $d.telefono.href -}}
+
+{{- $address := dict
+  "@type" "PostalAddress"
+  "streetAddress" $c.sede.via
+  "postalCode" $c.sede.cap
+  "addressLocality" $c.sede.comune
+  "addressRegion" $c.sede.provincia
+  "addressCountry" "IT" -}}
+
+{{- $aree := slice -}}
+{{- range $d.aree.liste }}{{ range . }}{{ $aree = $aree | append . }}{{ end }}{{ end -}}
+
+{{- $publisher := dict "@type" "Physician" "@id" $studioID "name" "Dott.ssa Luisa Bruno – Medico Psicoterapeuta" "url" $home
+  "logo" (dict "@type" "ImageObject" "url" ("img/logo-blu.svg" | absURL)) -}}
+{{- $author := dict "@type" "Person" "@id" $luisaID "name" "Luisa Bruno" "honorificPrefix" "Dott.ssa"
+  "jobTitle" "Medico Psicoterapeuta" "url" ("/#chi-sono" | absURL) -}}
+
+{{- $graph := slice -}}
+
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict
+    "@type" "WebSite"
+    "@id" $siteID
+    "url" $home
+    "name" "Dott.ssa Luisa Bruno, Medico Psicoterapeuta"
+    "inLanguage" "it-IT"
+    "publisher" (dict "@id" $studioID)) -}}
+
+  {{- $graph = $graph | append (dict
+    "@type" "Physician"
+    "@id" $studioID
+    "name" "Dott.ssa Luisa Bruno – Medico Psicoterapeuta"
+    "description" site.Params.descrizione
+    "url" $home
+    "telephone" $telefono
+    "image" (slice ($d.chi_sono.immagine | absURL) ($d.hero.immagine | absURL))
+    "logo" ("img/logo-blu.svg" | absURL)
+    "address" $address
+    "hasMap" $c.mappa
+    "openingHoursSpecification" (dict
+      "@type" "OpeningHoursSpecification"
+      "dayOfWeek" $c.orari_schema.giorni
+      "opens" $c.orari_schema.apre
+      "closes" $c.orari_schema.chiude)
+    "vatID" $c.piva
+    "founder" (dict "@id" $luisaID)
+    "employee" (dict "@id" $luisaID)
+    "knowsAbout" $aree
+    "availableService" (slice
+      (dict "@type" "PsychologicalTreatment" "name" "Psicoterapia individuale")
+      (dict "@type" "PsychologicalTreatment" "name" "Psicoterapia di coppia")
+      (dict "@type" "PsychologicalTreatment" "name" "Psicoterapia familiare"))
+    "sameAs" (slice $d.prenota.href)) -}}
+
+  {{- $graph = $graph | append (dict
+    "@type" "Person"
+    "@id" $luisaID
+    "name" "Luisa Bruno"
+    "honorificPrefix" "Dott.ssa"
+    "jobTitle" "Medico Psicoterapeuta"
+    "description" (plainify $d.chi_sono.testo)
+    "image" ($d.chi_sono.immagine | absURL)
+    "url" ("/#chi-sono" | absURL)
+    "worksFor" (dict "@id" $studioID)
+    "workLocation" (dict "@id" $studioID)
+    "alumniOf" (slice
+      (dict "@type" "CollegeOrUniversity" "name" "Università degli Studi di Torino")
+      (dict "@type" "EducationalOrganization" "name" "Istituto Emmeci – Centro Studi di Terapia Familiare e Relazionale"))
+    "hasCredential" (slice
+      (dict "@type" "EducationalOccupationalCredential" "credentialCategory" "degree" "name" "Laurea in Medicina e Chirurgia"
+        "recognizedBy" (dict "@type" "CollegeOrUniversity" "name" "Università degli Studi di Torino"))
+      (dict "@type" "EducationalOccupationalCredential" "credentialCategory" "Specializzazione" "name" "Specializzazione in Psicoterapia Sistemico-Relazionale"
+        "recognizedBy" (dict "@type" "EducationalOrganization" "name" "Istituto Emmeci")))
+    "knowsAbout" (slice "Psicoterapia sistemico-relazionale" "Terapia di coppia" "Terapia familiare" "Sostegno alla genitorialità" | append $aree)
+    "sameAs" (slice $d.prenota.href)) -}}
+
+  {{- $faq := slice -}}
+  {{- range $d.faq.voci -}}
+    {{- $faq = $faq | append (dict "@type" "Question" "name" .domanda
+      "acceptedAnswer" (dict "@type" "Answer" "text" (.risposta | replaceRE `<br\s*/?>` " " | plainify | htmlUnescape | strings.TrimSpace))) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict
+    "@type" (slice "WebPage" "FAQPage")
+    "@id" (printf "%s#webpage" $home)
+    "url" $home
+    "name" .Title
+    "description" (.Description | default site.Params.descrizione)
+    "inLanguage" "it-IT"
+    "isPartOf" (dict "@id" $siteID)
+    "about" (dict "@id" $studioID)
+    "primaryImageOfPage" ($d.hero.immagine | absURL)
+    "mainEntity" $faq) -}}
+
+{{- else -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home) -}}
+  {{- if eq .Section "posts" -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "Blog" "item" ("/posts/" | absURL)) -}}
+    {{- if .IsPage }}{{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) }}{{ end -}}
+  {{- else -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+
+  {{- if and .IsPage (eq .Section "posts") -}}
+    {{- $img := resources.Get .Params.immagine -}}
+    {{- $graph = $graph | append (dict
+      "@type" "BlogPosting"
+      "@id" (printf "%s#article" .Permalink)
+      "headline" .Title
+      "description" .Description
+      "image" (slice ($img.Fill "1200x630 jpg q80 Center").Permalink (.Params.immagine | absURL))
+      "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+      "author" $author
+      "publisher" $publisher
+      "inLanguage" "it-IT"
+      "wordCount" .WordCount
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "isPartOf" (dict "@type" "Blog" "@id" (printf "%s#blog" ("/posts/" | absURL)) "name" "Blog della dott.ssa Luisa Bruno")) -}}
+  {{- else if eq .Section "posts" -}}
+    {{- $posts := slice -}}
+    {{- range $i, $p := .Pages.ByDate.Reverse -}}
+      {{- $posts = $posts | append (dict "@type" "BlogPosting" "headline" $p.Title "url" $p.Permalink "datePublished" ($p.Date.Format "2006-01-02")) -}}
+    {{- end -}}
+    {{- $graph = $graph | append (dict
+      "@type" "Blog"
+      "@id" (printf "%s#blog" .Permalink)
+      "url" .Permalink
+      "name" "Blog della dott.ssa Luisa Bruno"
+      "description" .Description
+      "inLanguage" "it-IT"
+      "author" $author
+      "publisher" $publisher
+      "blogPost" $posts) -}}
+  {{- else -}}
+    {{- $graph = $graph | append (dict "@type" "WebPage" "@id" .Permalink "url" .Permalink "name" .Title
+      "description" .Description "inLanguage" "it-IT" "isPartOf" (dict "@id" $siteID)) -}}
+  {{- end -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

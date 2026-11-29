@@ -1,8 +1,8 @@
 <article class="card">
-  <a class="card-img" href="{{ .RelPermalink }}" style="background-image:url('{{ .Params.immagine | relURL }}')" aria-hidden="true" tabindex="-1"></a>
+  <a class="card-img" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1">{{ with .Params.immagine }}{{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 400 640) "sizes" "(min-width: 64rem) 30vw, (min-width: 48rem) 50vw, 100vw") }}{{ end }}</a>
   <div class="card-body">
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p>{{ .Summary | plainify | truncate 150 }}</p>
-    <a class="more" href="{{ .RelPermalink }}">Leggi tutto »</a>
+    <a class="more" href="{{ .RelPermalink }}" aria-label="Leggi tutto: {{ .Title }}">Leggi tutto »</a>
   </div>
 </article>

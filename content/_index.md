@@ -1,4 +1,4 @@
 ---
-title: "Dott.ssa Luisa Bruno | Psicoterapia Psicologo Montalto Dora"
-description: "Luisa Bruno, Medico Psicoterapeuta laureata in Medicina e Chirurgia, specializzata in Psicoterapia Sistemico-Relazionale. Psicoterapia per individui, coppie e famiglie a Montalto Dora."
+title: "Dott.ssa Luisa Bruno · Psicoterapeuta a Montalto Dora (TO)"
+description: "Dott.ssa Luisa Bruno, Medico Psicoterapeuta sistemico-relazionale a Montalto Dora (TO): psicoterapia individuale, di coppia e familiare, in studio su appuntamento."
 ---

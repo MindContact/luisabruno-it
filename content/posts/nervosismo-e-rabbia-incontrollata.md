@@ -2,7 +2,7 @@
 title: "Nervosismo e rabbia incontrollata"
 date: 2025-03-18T17:05:16+01:00
 lastmod: 2025-03-20T18:52:15+01:00
-description: "Il nervosismo e la rabbia incontrollata sono emozioni potenti e fondamentali per l’essere umano: ci permette di difendere i nostri confini. Si tratta dunque di un’emozione assolutamente sana, che deve fare parte del nostro ventaglio espressivo"
+description: "La rabbia è un’emozione sana, ma scatti d’ira e ostilità continua pesano sulle relazioni. Come la psicoterapia aiuta a esprimerla in modo più funzionale."
 immagine: img/rabbia-incontrollata.jpg
 ---
 

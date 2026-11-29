@@ -1,0 +1,34 @@
+{{- /* Title, description, canonical, Open Graph, Twitter card and JSON-LD for every page. */ -}}
+{{- $d := site.Data.landing -}}
+{{- $title := cond .IsHome .Title (printf "%s · Luisa Bruno, Psicoterapeuta" .Title) -}}
+{{- if eq .Kind "404" }}{{ $title = "Pagina non trovata · Luisa Bruno, Psicoterapeuta" }}{{ end -}}
+{{- $desc := .Description | default site.Params.descrizione -}}
+{{- /* Share image: the page's photo, or the home photo, cropped to 1200x630 JPEG (what every
+       social network and messenger shows reliably). */ -}}
+{{- $og := resources.Get (.Params.immagine | default $d.hero.immagine) -}}
+{{- $ogimg := $og.Fill "1200x630 jpg q80 Center" -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="Dott.ssa Luisa Bruno">
+<meta name="robots" content="{{ if eq .Kind "404" }}noindex{{ else }}index, follow, max-image-preview:large, max-snippet:-1{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Dott.ssa Luisa Bruno, Medico Psicoterapeuta">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $ogimg.Permalink }}">
+<meta property="og:image:width" content="{{ $ogimg.Width }}">
+<meta property="og:image:height" content="{{ $ogimg.Height }}">
+<meta property="og:image:alt" content="{{ .Title }}">
+{{- if and .IsPage (eq .Section "posts") }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:author" content="{{ "/#chi-sono" | absURL }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogimg.Permalink }}">
+{{ if ne .Kind "404" }}{{ partial "schema.html" . }}{{ end }}

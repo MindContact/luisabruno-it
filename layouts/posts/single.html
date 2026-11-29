@@ -1,18 +1,35 @@
 {{ define "main" }}
+{{ $d := site.Data.landing }}
+{{ $bg := "" }}{{ with .Params.immagine }}{{ $bg = ((resources.Get .).Resize "1600x webp").RelPermalink }}{{ end }}
 <article class="post">
-  <header class="post-head" {{ with .Params.immagine }}style="background-image:url('{{ . | relURL }}')"{{ end }}>
+  <header class="post-head" {{ with $bg }}style="background-image:url('{{ . }}')"{{ end }}>
     <div class="wrap">
-      <p class="crumbs"><a href="{{ "/" | relURL }}">Home</a> › <a href="{{ "/posts/" | relURL }}">Blog</a></p>
+      <nav class="crumbs" aria-label="Percorso"><a href="{{ "/" | relURL }}">Home</a> › <a href="{{ "/posts/" | relURL }}">Blog</a></nav>
       <h1>{{ .Title }}</h1>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time>
+      <p class="post-meta">Di <a href="{{ "/#chi-sono" | relURL }}">Dott.ssa Luisa Bruno</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 January 2006" }}</time>{{ if gt (.Lastmod.Sub .Date).Hours 24.0 }} · aggiornato il <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format "2 January 2006" }}</time>{{ end }}</p>
     </div>
   </header>
   <div class="wrap prose">{{ .Content }}</div>
+  <aside class="wrap autore" aria-label="L'autrice">
+    {{ partial "img.html" (dict "src" $d.chi_sono.immagine "alt" "La dott.ssa Luisa Bruno" "widths" (slice 160) "sizes" "80px") }}
+    <div>
+      <p class="autore-nome"><a href="{{ "/#chi-sono" | relURL }}">Dott.ssa Luisa Bruno</a>, Medico Psicoterapeuta a {{ $d.contatti.sede.comune }} ({{ $d.contatti.sede.provincia }})</p>
+      <p>Laureata in Medicina e Chirurgia all’Università degli Studi di Torino, specializzata in Psicoterapia Sistemico-Relazionale all’Istituto Emmeci. Iscritta all’Ordine con il numero {{ $d.contatti.ordine }}.</p>
+      <p class="autore-nota">Questo articolo ha scopo informativo e non sostituisce un colloquio con un professionista.</p>
+    </div>
+  </aside>
   <div class="wrap post-cta">
     <p>Ti riconosci in quello che hai letto? Parliamone.</p>
-    <a class="btn" href="{{ site.Data.landing.prenota.href }}" data-prenota target="_blank" rel="noopener">{{ site.Data.landing.prenota.label }}</a>
+    <a class="btn" href="{{ $d.prenota.href }}" data-prenota target="_blank" rel="noopener">{{ $d.prenota.label }}</a>
   </div>
-  <nav class="wrap pager">
+  {{ $altri := first 3 (where (where site.RegularPages "Section" "posts") "Permalink" "ne" .Permalink).ByDate.Reverse }}
+  {{ with $altri }}
+  <section class="wrap leggi-anche" aria-labelledby="leggi-anche">
+    <h2 id="leggi-anche">Leggi anche</h2>
+    <div class="cards">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>
+  </section>
+  {{ end }}
+  <nav class="wrap pager" aria-label="Articoli vicini">
     {{ with .NextInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
     {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
   </nav>

@@ -1,0 +1,23 @@
+{{- /*
+  Responsive WebP <img> from a photo in static/img (mounted as assets/img).
+  dict: src ("img/x.jpg"), alt, sizes, widths (slice, default 480/800/1200), priority (bool: the
+  LCP image, no lazy loading), class.
+  Never upscales; width/height come from the source, so the browser reserves the space.
+*/ -}}
+{{- $src := resources.Get .src -}}
+{{- if not $src }}{{ errorf "img.html: %q not found in assets" .src }}{{ end -}}
+{{- $widths := .widths | default (slice 480 800 1200) -}}
+{{- $set := slice -}}
+{{- $done := slice -}}
+{{- $last := false -}}
+{{- range $widths -}}
+  {{- $w := cond (gt . $src.Width) $src.Width . -}}
+  {{- if not (in $done $w) -}}
+    {{- $done = $done | append $w -}}
+    {{- $r := $src.Resize (printf "%dx webp" $w) -}}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+    {{- $last = $r -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $src.Width }}" height="{{ $src.Height }}" alt="{{ .alt }}"
+  {{- with .class }} class="{{ . }}"{{ end }}{{ if .priority }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">

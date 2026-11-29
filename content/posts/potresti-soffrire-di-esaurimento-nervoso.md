@@ -2,7 +2,7 @@
 title: "Potresti soffrire di esaurimento nervoso?"
 date: 2025-03-15T18:49:00+01:00
 lastmod: 2025-03-20T18:53:18+01:00
-description: "Se ti capita di attraversare un periodo di grande stress lavorativo o familiare in cui sperimenti uno stato di turbamento emozionale associato a elevata"
+description: "Stress lavorativo o familiare, stanchezza, ansia, insonnia: i segnali dell’esaurimento nervoso, le cause più comuni e come la psicoterapia può aiutare."
 immagine: img/esaurimento.jpg
 ---
 

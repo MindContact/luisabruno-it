@@ -40,6 +40,23 @@ resta nel browser per sei mesi e si cambia da "Preferenze cookie" nel piè di pa
 In anteprima (`hugo server`) il banner si vede ma gli script non vengono caricati: partono solo
 nella build di produzione (`hugo`).
 
+## SEO e motori di risposta
+
+* `layouts/partials/seo.html`: titolo, descrizione, canonical, Open Graph e Twitter card di ogni
+  pagina. Titolo e descrizione vengono dal front matter (`title`, `description`); la home li prende
+  da `content/_index.md`. L'immagine di condivisione è la foto della pagina ritagliata a 1200×630.
+* `layouts/partials/schema.html`: dati strutturati schema.org (JSON-LD). La home descrive lo studio
+  (`Physician`), la dottoressa (`Person`, con formazione e titoli) e le FAQ (`FAQPage`); ogni
+  articolo è un `BlogPosting` firmato, con briciole di pane. Indirizzo e orari vengono da
+  `data/landing.yaml` (`contatti.sede`, `contatti.orari_schema`): si cambiano lì insieme a
+  `contatti.indirizzo` e `contatti.orari`.
+* `/llms.txt` (`layouts/index.llms.txt`): la mappa del sito in testo semplice per gli assistenti AI
+  (formato [llmstxt.org](https://llmstxt.org/)), generata dagli stessi dati.
+* Foto: restano in `static/img`, ma i template le servono ridimensionate in WebP con `srcset`
+  (`layouts/partials/img.html`, montaggio `static/img` → `assets/img` in `hugo.toml`).
+* Ogni articolo ha firma, data di aggiornamento, riquadro dell'autrice e "Leggi anche".
+* Sitemap e `robots.txt` li genera Hugo.
+
 ## Anteprima
 
 ```bash
@@ -52,7 +69,8 @@ hugo server -D      # http://localhost:1313/
 hugo new content posts/titolo-articolo.md
 ```
 
-Nel front matter: `title`, `date`, `description`, `immagine: img/nome-foto.jpg` (la foto va in
+Nel front matter: `title`, `date`, `description` (una frase completa di 120-160 caratteri: è il
+testo che Google mostra sotto il titolo), `immagine: img/nome-foto.jpg` (la foto va in
 `static/img/`). Togli `draft: true` quando è pronto. L'indirizzo sarà `/titolo-articolo/`.
 
 ## Pubblicazione

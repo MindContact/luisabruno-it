@@ -101,7 +101,8 @@ body.menu-open, html:has(body.menu-open) { overflow: hidden; }
 .blog { padding: 3.5rem 0 4rem; }
 .cards { display: grid; gap: 1.5rem; }
 .card { background: var(--bianco); display: flex; flex-direction: column; }
-.card-img { display: block; aspect-ratio: 16 / 10; background: center / cover no-repeat; }
+.card-img { display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-body { padding: 1.5rem; }
 .card h3 { margin: 0 0 .75rem; font-size: 1.2rem; line-height: 1.25; }
 .card h3 a { text-decoration: none; }
@@ -137,7 +138,17 @@ body.menu-open, html:has(body.menu-open) { overflow: hidden; }
 .post-head::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(96,105,175,.78), rgba(96,105,175,.92)); }
 .post-head .wrap { position: relative; }
 .post-head h1 { color: var(--offwhite); font-size: 2rem; max-width: 22em; }
-.post-head time, .crumbs, .crumbs a { color: rgba(255,251,242,.88); font: 400 .88rem var(--font-2); }
+.post-head time, .post-meta, .post-meta a, .crumbs, .crumbs a { color: rgba(255,251,242,.88); font: 400 .88rem var(--font-2); }
+.crumbs { margin: 0 0 1rem; }
+.post-meta { margin: 0; }
+/* Author box under each article: who wrote it and with which titles (E-E-A-T). */
+.autore { max-width: 44rem; display: flex; gap: 1.25rem; align-items: flex-start; padding-block: 1.5rem; margin-bottom: 2rem; border-block: 1px solid var(--linea); font-size: .95rem; }
+.autore img { flex: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+.autore p { margin: 0 0 .5rem; }
+.autore-nome { font-weight: 600; }
+.autore-nota { color: var(--grigio); font: 400 .85rem var(--font-2); }
+.leggi-anche { padding-block: 1rem 0; }
+.leggi-anche h2 { font-size: 1.5rem; }
 .prose { max-width: 44rem; padding-top: 2.5rem; padding-bottom: 2rem; font-size: 1.1rem; line-height: 1.7; }
 .prose h2 { font-size: 1.6rem; margin-top: 2rem; }
 .prose h3 { font-size: 1.25rem; margin-top: 1.5rem; }

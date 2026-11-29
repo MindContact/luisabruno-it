@@ -1,0 +1,38 @@
+{{- $d := site.Data.landing -}}
+{{- $c := $d.contatti -}}
+# Dott.ssa Luisa Bruno – Medico Psicoterapeuta a {{ $c.sede.comune }} ({{ $c.sede.provincia }})
+
+> {{ site.Params.descrizione }}
+
+Luisa Bruno è medico (laurea in Medicina e Chirurgia, Università degli Studi di Torino) e psicoterapeuta, specializzata in Psicoterapia Sistemico-Relazionale all'Istituto Emmeci, sede torinese del Centro Studi di Terapia Familiare e Relazionale. Iscrizione all'Ordine n. {{ $c.ordine }}. Svolge percorsi di psicoterapia individuale, di coppia e familiare nel suo studio di {{ $c.sede.comune }}, su appuntamento.
+
+- Studio: {{ $c.indirizzo }}
+- Telefono: {{ $d.telefono.label }}
+- Orari: {{ $c.orari }}
+- Prenotazioni: {{ $d.prenota.href }}
+- Aree di competenza: {{ $aree := slice }}{{ range $d.aree.liste }}{{ range . }}{{ $aree = $aree | append . }}{{ end }}{{ end }}{{ delimit $aree ", " }}
+- Specializzazioni: {{ $s := slice }}{{ range $d.specializzazioni.voci }}{{ $s = $s | append .titolo }}{{ end }}{{ delimit $s "; " }}
+
+## Pagine
+
+- [Home]({{ "/" | absURL }}): chi è la dott.ssa Bruno, aree di competenza, come lavora, domande frequenti, contatti
+- [Chi sono]({{ "/#chi-sono" | absURL }}): formazione e approccio sistemico-relazionale
+- [Come lavoro]({{ "/#come-lavoro" | absURL }}): le tre fasi della psicoterapia
+- [Domande frequenti]({{ "/#faq" | absURL }}): durata e frequenza degli incontri, come funziona la psicoterapia
+- [Blog]({{ "/posts/" | absURL }}): articoli divulgativi su ansia, depressione, coppia e famiglia
+
+## Articoli
+{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+
+## Domande frequenti
+{{ range $d.faq.voci }}
+### {{ .domanda }}
+
+{{ .risposta | replaceRE `<br\s*/?>` " " | plainify | htmlUnescape | strings.TrimSpace }}
+{{ end }}
+## Note legali
+
+- [Privacy Policy]({{ "/privacy-policy/" | absURL }})
+- [Cookie Policy]({{ "/cookie-policy/" | absURL }})

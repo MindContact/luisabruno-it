@@ -128,7 +128,7 @@ faq:
     risposta: <p>Ogni incontro dura un’ora in totale. Il calendario degli incontri viene condiviso con
       il paziente, la coppia o la famiglia, tenendo in conto le esigenze di tutti e in base al problema
       presentato; può essere settimanale o quindicinale.</p>
-  - domanda: Lo psicoterapia può manipolare la mia mente?
+  - domanda: La psicoterapia può manipolare la mia mente?
     risposta: <p>Nel lavoro terapeutico non si tratta mai di cambiare il paziente secondo ciò che il terapeuta
       ritiene più giusto, bensì di rispettare la profonda natura dell’individuo che si ha di fronte, così
       come di ogni componente della coppia o della famiglia, di accogliere tale natura, curarla, farla
@@ -174,6 +174,16 @@ contatti:
     insieme le tue difficoltà e trovare nuove vie per il tuo benessere emotivo e relazionale.
   orari: 'Lunedì – Venerdì: 8:00 – 19:00'
   indirizzo: Via Ivrea 41, 10016 Montalto Dora (TO)
+  # Same address and hours, structured for the schema.org data (partials/schema.html).
+  sede:
+    via: Via Ivrea 41
+    cap: '10016'
+    comune: Montalto Dora
+    provincia: TO
+  orari_schema:
+    giorni: [Monday, Tuesday, Wednesday, Thursday, Friday]
+    apre: '08:00'
+    chiude: '19:00'
   mappa: https://maps.app.goo.gl/XH49VKdHnQrEJWBs5
   mappa_embed: https://maps.google.com/maps?q=Via%20Ivrea%2041%20Montalto%20Dora&t=m&z=17&output=embed&iwloc=near
   ordine: '23773'

@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="i-hero-foto">
-      <img src="{{ $d.hero.immagine | relURL }}" alt="Due mani che si stringono durante un colloquio" width="1200" height="800" fetchpriority="high">
+      {{ partial "img.html" (dict "src" $d.hero.immagine "alt" "Due mani che si stringono durante un colloquio" "widths" (slice 480 800 1200 1600) "sizes" "(min-width: 64rem) 46vw, 100vw" "priority" true) }}
     </div>
   </div>
 </section>
@@ -30,7 +30,7 @@
 <section class="i-chi" id="chi-sono">
   <div class="wrap i-due">
     <div class="i-foto i-foto-ritratto">
-      <img src="{{ $d.chi_sono.immagine | relURL }}" alt="La dott.ssa Luisa Bruno" loading="lazy" width="800" height="1000">
+      {{ partial "img.html" (dict "src" $d.chi_sono.immagine "alt" "La dott.ssa Luisa Bruno, medico psicoterapeuta" "widths" (slice 480 800) "sizes" "(min-width: 64rem) 40vw, 100vw") }}
     </div>
     <div>
       <h2>{{ $d.chi_sono.titolo }}</h2>
@@ -96,7 +96,7 @@
     <div class="spec-grid">
       {{ range $d.specializzazioni.voci }}
       <article class="spec-voce">
-        <img src="{{ .immagine | relURL }}" alt="" loading="lazy" width="800" height="500">
+        {{ partial "img.html" (dict "src" .immagine "alt" "" "widths" (slice 400 540) "sizes" "(min-width: 64rem) 30vw, (min-width: 48rem) 50vw, 100vw") }}
         <div>
           <h3>{{ .titolo }}</h3>
           <p>{{ .testo }}</p>
@@ -143,7 +143,7 @@
       <a class="btn" href="{{ $d.prenota.href }}" data-prenota target="_blank" rel="noopener">{{ $d.prenota.label }}</a>
     </div>
     <div class="i-foto">
-      <img src="{{ $d.affrontare.immagine | relURL }}" alt="" loading="lazy" width="1000" height="800">
+      {{ partial "img.html" (dict "src" $d.affrontare.immagine "alt" "" "widths" (slice 480 800 1200) "sizes" "(min-width: 64rem) 46vw, 100vw") }}
     </div>
   </div>
 </section>

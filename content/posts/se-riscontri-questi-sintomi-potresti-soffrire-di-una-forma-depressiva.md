@@ -2,7 +2,7 @@
 title: "Se riscontri questi sintomi, potresti soffrire di una forma depressiva"
 date: 2025-03-15T18:51:58+01:00
 lastmod: 2025-03-20T18:56:02+01:00
-description: "Umore costantemente negativo, triste, vuoto o irritabile."
+description: "Umore negativo, perdita di piacere, stanchezza, autosvalutazione: i sintomi di una forma depressiva, anche quando restano «sottosoglia»."
 immagine: img/sintomi-depressivi.jpg
 ---
 

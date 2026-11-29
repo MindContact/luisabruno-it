@@ -2,7 +2,7 @@
 title: "Essere genitori"
 date: 2025-03-18T17:06:46+01:00
 lastmod: 2025-03-20T18:50:54+01:00
-description: "Il difficile ruolo di essere genitori aggrava la vita di coppia e la relazione con i figli? Esistono diversi metodi per sciogliere i nodi che più creano impedimento e trovare nuove modalità che si adattino alle esigenze tue e della tua famiglia"
+description: "Il ruolo del genitore tra sostegno e limiti chiari: quando le difficoltà con i figli pesano sulla coppia e come un percorso aiuta tutta la famiglia."
 immagine: img/genitori.jpeg
 ---
 
