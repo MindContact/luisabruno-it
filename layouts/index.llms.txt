@@ -4,7 +4,7 @@
 
 > {{ site.Params.descrizione }}
 
-Luisa Bruno è medico (laurea in Medicina e Chirurgia, Università degli Studi di Torino) e psicoterapeuta, specializzata in Psicoterapia Sistemico-Relazionale all'Istituto Emmeci, sede torinese del Centro Studi di Terapia Familiare e Relazionale. Iscrizione all'Ordine n. {{ $c.ordine }}. Svolge percorsi di psicoterapia individuale, di coppia e familiare nel suo studio di {{ $c.sede.comune }}, su appuntamento.
+Luisa Bruno è medico (laurea in Medicina e Chirurgia, Università degli Studi di Torino) e psicoterapeuta, specializzata in Psicoterapia Sistemico-Relazionale all'Istituto Emmeci, sede torinese del Centro Studi di Terapia Familiare e Relazionale. Iscritta all'{{ $c.ordine_nome }} con il n. {{ $c.ordine }}. Svolge percorsi di psicoterapia individuale, di coppia e familiare nel suo studio di {{ $c.sede.comune }}, su appuntamento.
 
 - Studio: {{ $c.indirizzo }}
 - Telefono: {{ $d.telefono.label }}

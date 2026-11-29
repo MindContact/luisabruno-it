@@ -21,7 +21,7 @@
     <a class="bottom-logo" href="{{ "/" | relURL }}"><img src="{{ "img/logo-offwhite.svg" | relURL }}" alt="Luisa Bruno, Medico Psicoterapeuta" width="1627" height="656"></a>
     <div class="bottom-text">
       <p><strong>Indirizzo:</strong> {{ $d.contatti.indirizzo }} · <strong>Telefono:</strong> <a href="{{ $d.telefono.href | safeURL }}">{{ $d.telefono.label }}</a><br>
-      <strong>P.IVA:</strong> {{ $d.contatti.piva }} · <strong>C.F.:</strong> {{ $d.contatti.cf }} · <strong>Num. iscrizione all’ordine:</strong> {{ $d.contatti.ordine }}</p>
+      <strong>P.IVA:</strong> {{ $d.contatti.piva }} · <strong>C.F.:</strong> {{ $d.contatti.cf }} · <strong>Iscrizione all’<a href="{{ $d.contatti.ordine_url }}" target="_blank" rel="noopener" title="{{ $d.contatti.ordine_nome }}">{{ $d.contatti.ordine_breve }}</a>:</strong> n. {{ $d.contatti.ordine }}</p>
       <p class="credits">© {{ now.Year }} Luisa Bruno · Design <a href="https://takemakestudios.com/" target="_blank" rel="noopener">TAKEMAKE Studios</a> · Identità visiva <a href="https://hikimi.it/" target="_blank" rel="noopener">Hikimi</a></p>
       <p class="legali"><a href="{{ "/privacy-policy/" | relURL }}">Privacy Policy</a> · <a href="{{ "/cookie-policy/" | relURL }}">Cookie Policy</a>{{ with site.Params.tracciamento }}{{ if or .ga4 .ads .meta_pixel }} · <a href="#consenso" data-apri-consenso>Preferenze cookie</a>{{ end }}{{ end }}</p>
     </div>

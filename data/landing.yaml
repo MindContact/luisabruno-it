@@ -187,5 +187,8 @@ contatti:
   mappa: https://maps.app.goo.gl/XH49VKdHnQrEJWBs5
   mappa_embed: https://maps.google.com/maps?q=Via%20Ivrea%2041%20Montalto%20Dora&t=m&z=17&output=embed&iwloc=near
   ordine: '23773'
+  ordine_nome: Ordine Provinciale dei Medici Chirurghi e degli Odontoiatri di Torino
+  ordine_breve: Ordine dei Medici di Torino
+  ordine_url: https://omceo-to.it/
   piva: IT11913370018
   cf: BRNLSU85L55E379J

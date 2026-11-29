@@ -14,7 +14,7 @@
     {{ partial "img.html" (dict "src" $d.chi_sono.immagine "alt" "La dott.ssa Luisa Bruno" "widths" (slice 160) "sizes" "80px") }}
     <div>
       <p class="autore-nome"><a href="{{ "/#chi-sono" | relURL }}">Dott.ssa Luisa Bruno</a>, Medico Psicoterapeuta a {{ $d.contatti.sede.comune }} ({{ $d.contatti.sede.provincia }})</p>
-      <p>Laureata in Medicina e Chirurgia all’Università degli Studi di Torino, specializzata in Psicoterapia Sistemico-Relazionale all’Istituto Emmeci. Iscritta all’Ordine con il numero {{ $d.contatti.ordine }}.</p>
+      <p>Laureata in Medicina e Chirurgia all’Università degli Studi di Torino, specializzata in Psicoterapia Sistemico-Relazionale all’Istituto Emmeci. Iscritta all’{{ $d.contatti.ordine_breve }} con il numero {{ $d.contatti.ordine }}.</p>
       <p class="autore-nota">Questo articolo ha scopo informativo e non sostituisce un colloquio con un professionista.</p>
     </div>
   </aside>

@@ -73,6 +73,8 @@
     "description" (plainify $d.chi_sono.testo)
     "image" ($d.chi_sono.immagine | absURL)
     "url" ("/#chi-sono" | absURL)
+    "memberOf" (dict "@type" "Organization" "name" $c.ordine_nome "url" $c.ordine_url)
+    "identifier" (dict "@type" "PropertyValue" "propertyID" "Iscrizione all'Albo dei Medici Chirurghi di Torino" "value" $c.ordine)
     "worksFor" (dict "@id" $studioID)
     "workLocation" (dict "@id" $studioID)
     "alumniOf" (slice
