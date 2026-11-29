@@ -51,14 +51,6 @@
         {{ range $d.aree.liste }}{{ range . }}<li>{{ . }}</li>{{ end }}{{ end }}
       </ul>
     </div>
-    <div class="voci">
-      {{ range $d.aree.testimonianze }}
-      <figure class="voce">
-        <blockquote>{{ .testo }}</blockquote>
-        <figcaption>{{ .nome }}</figcaption>
-      </figure>
-      {{ end }}
-    </div>
   </div>
 </section>
 

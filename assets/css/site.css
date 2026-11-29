@@ -230,16 +230,11 @@ section > .wrap > h2.center { margin-bottom: 2.5rem; }
 .i-foto-ritratto img { aspect-ratio: 4 / 5; object-position: center 20%; }
 .i-chi p, .i-affrontare p { color: var(--grigio); }
 
-/* Aree: chips + testimonials */
+/* Aree: chips */
 .i-aree { background: var(--sabbia); padding: 4rem 0; }
 .i-aree p { color: var(--grigio); }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .chips li { padding: .45rem .95rem; border: 1px solid var(--blu); border-radius: 999px; color: var(--blu); font-size: .95rem; line-height: 1.3; background: var(--offwhite); }
-.voci { display: grid; gap: 1.25rem; margin-top: 3rem; }
-.voce { margin: 0; padding: 2.75rem 1.5rem 1.5rem; background: var(--offwhite); border-radius: var(--r); position: relative; }
-.voce::before { content: "“"; position: absolute; left: 1.35rem; top: .35rem; font: 600 4rem/1 var(--font); color: var(--blu); }
-.voce blockquote { margin: 0 0 1rem; }
-.voce figcaption { font: 600 .85rem var(--font-2); color: var(--blu); }
 
 /* Call-to-action band */
 .i-banda { padding: 1rem 0; }
@@ -356,7 +351,7 @@ section > .wrap > h2.center { margin-bottom: 2.5rem; }
   .nav a:hover { color: var(--blu); }
   .top-cta { display: inline-flex; }
   .burger { display: none; }
-  .spec-grid, .cards, .voci { grid-template-columns: repeat(3, 1fr); }
+  .spec-grid, .cards { grid-template-columns: repeat(3, 1fr); }
   .i-hero-grid { grid-template-columns: 1.05fr 1fr; gap: 3rem; }
   .i-hero-foto img { aspect-ratio: 4 / 3; }
   .contatti-inner { grid-template-columns: 1.1fr 1fr; align-items: center; }
