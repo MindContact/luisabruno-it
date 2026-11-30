@@ -20,14 +20,12 @@ Luisa Bruno è medico (laurea in Medicina e Chirurgia, Università degli Studi d
 - [Come lavoro]({{ "/#come-lavoro" | absURL }}): le tre fasi della psicoterapia
 - [Domande frequenti]({{ "/#faq" | absURL }}): durata e frequenza degli incontri, come funziona la psicoterapia
 - [Blog]({{ "/posts/" | absURL }}): articoli divulgativi su ansia, depressione, coppia e famiglia
-
-{{- with where site.RegularPages "Section" "percorsi" }}
+{{ with where site.RegularPages "Section" "percorsi" }}
 ## Percorsi di psicoterapia
 {{ range .ByWeight }}
 - [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
 {{- end }}
-
-{{ end -}}
+{{ end }}
 ## Articoli
 {{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
 - [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
